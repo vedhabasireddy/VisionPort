@@ -1,0 +1,1712 @@
+[
+  {
+    "device": "cpu",
+    "original_size_hw": [
+      1080,
+      810
+    ],
+    "stages": [
+      {
+        "stage": 1,
+        "name": "receive upload",
+        "where": "CPU / gateway",
+        "format": "bytes",
+        "shape": "137419 bytes",
+        "note": "",
+        "ms": 0.08
+      },
+      {
+        "stage": 2,
+        "name": "decode image",
+        "where": "CPU / gateway",
+        "format": "numpy uint8 (H,W,C)",
+        "shape": [
+          1080,
+          810,
+          3
+        ],
+        "note": "",
+        "ms": 31.46
+      },
+      {
+        "stage": 3,
+        "name": "letterbox resize",
+        "where": "CPU / gateway",
+        "format": "numpy uint8 (H,W,C)",
+        "shape": [
+          640,
+          640,
+          3
+        ],
+        "note": "aspect ratio kept, grey padding added",
+        "ms": 8.68
+      },
+      {
+        "stage": 4,
+        "name": "to tensor",
+        "where": "CPU / gateway",
+        "format": "torch float32 (N,C,H,W)",
+        "shape": [
+          1,
+          3,
+          640,
+          640
+        ],
+        "note": "channels first, batch dimension added, scaled to 0-1",
+        "ms": 19.19
+      },
+      {
+        "stage": 5,
+        "name": "host to device",
+        "where": "CPU -> cpu",
+        "format": "torch float32 (N,C,H,W)",
+        "shape": [
+          1,
+          3,
+          640,
+          640
+        ],
+        "note": "no copy (already on CPU)",
+        "ms": 0.03
+      },
+      {
+        "stage": 6,
+        "name": "model forward",
+        "where": "cpu",
+        "format": "torch float32 (N,4+classes,anchors)",
+        "shape": [
+          1,
+          84,
+          8400
+        ],
+        "note": "4 box values + 80 class scores for each of the anchor positions",
+        "ms": 168.22
+      },
+      {
+        "stage": 7,
+        "name": "NMS",
+        "where": "cpu",
+        "format": "torch float32 (n,6)",
+        "shape": [
+          5,
+          6
+        ],
+        "note": "columns: x1, y1, x2, y2, confidence, class id",
+        "ms": 17.82
+      },
+      {
+        "stage": 8,
+        "name": "rescale boxes",
+        "where": "cpu",
+        "format": "torch float32 (n,6)",
+        "shape": [
+          5,
+          6
+        ],
+        "note": "boxes now in original image pixels",
+        "ms": 0.69
+      },
+      {
+        "stage": 9,
+        "name": "serialise response",
+        "where": "CPU / gateway",
+        "format": "JSON",
+        "shape": "5 detections",
+        "note": "",
+        "ms": 0.32
+      }
+    ],
+    "total_ms": 246.6,
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.89,
+        "box_xyxy": [
+          670.4,
+          380.6,
+          809.9,
+          879.7
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.883,
+        "box_xyxy": [
+          221.7,
+          407.4,
+          343.8,
+          856.2
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.878,
+        "box_xyxy": [
+          50.7,
+          397.3,
+          244.4,
+          905.4
+        ]
+      },
+      {
+        "class": "bus",
+        "confidence": 0.843,
+        "box_xyxy": [
+          31.5,
+          230.7,
+          801.4,
+          775.8
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.436,
+        "box_xyxy": [
+          0.4,
+          549.8,
+          57.8,
+          868.3
+        ]
+      }
+    ]
+  },
+  {
+    "device": "cpu",
+    "original_size_hw": [
+      1080,
+      810
+    ],
+    "stages": [
+      {
+        "stage": 1,
+        "name": "receive upload",
+        "where": "CPU / gateway",
+        "format": "bytes",
+        "shape": "137419 bytes",
+        "note": "",
+        "ms": 0.02
+      },
+      {
+        "stage": 2,
+        "name": "decode image",
+        "where": "CPU / gateway",
+        "format": "numpy uint8 (H,W,C)",
+        "shape": [
+          1080,
+          810,
+          3
+        ],
+        "note": "",
+        "ms": 8.77
+      },
+      {
+        "stage": 3,
+        "name": "letterbox resize",
+        "where": "CPU / gateway",
+        "format": "numpy uint8 (H,W,C)",
+        "shape": [
+          640,
+          640,
+          3
+        ],
+        "note": "aspect ratio kept, grey padding added",
+        "ms": 1.26
+      },
+      {
+        "stage": 4,
+        "name": "to tensor",
+        "where": "CPU / gateway",
+        "format": "torch float32 (N,C,H,W)",
+        "shape": [
+          1,
+          3,
+          640,
+          640
+        ],
+        "note": "channels first, batch dimension added, scaled to 0-1",
+        "ms": 0.82
+      },
+      {
+        "stage": 5,
+        "name": "host to device",
+        "where": "CPU -> cpu",
+        "format": "torch float32 (N,C,H,W)",
+        "shape": [
+          1,
+          3,
+          640,
+          640
+        ],
+        "note": "no copy (already on CPU)",
+        "ms": 0.02
+      },
+      {
+        "stage": 6,
+        "name": "model forward",
+        "where": "cpu",
+        "format": "torch float32 (N,4+classes,anchors)",
+        "shape": [
+          1,
+          84,
+          8400
+        ],
+        "note": "4 box values + 80 class scores for each of the anchor positions",
+        "ms": 60.23
+      },
+      {
+        "stage": 7,
+        "name": "NMS",
+        "where": "cpu",
+        "format": "torch float32 (n,6)",
+        "shape": [
+          5,
+          6
+        ],
+        "note": "columns: x1, y1, x2, y2, confidence, class id",
+        "ms": 1.5
+      },
+      {
+        "stage": 8,
+        "name": "rescale boxes",
+        "where": "cpu",
+        "format": "torch float32 (n,6)",
+        "shape": [
+          5,
+          6
+        ],
+        "note": "boxes now in original image pixels",
+        "ms": 0.16
+      },
+      {
+        "stage": 9,
+        "name": "serialise response",
+        "where": "CPU / gateway",
+        "format": "JSON",
+        "shape": "5 detections",
+        "note": "",
+        "ms": 0.03
+      }
+    ],
+    "total_ms": 72.84,
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.89,
+        "box_xyxy": [
+          670.4,
+          380.6,
+          809.9,
+          879.7
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.883,
+        "box_xyxy": [
+          221.7,
+          407.4,
+          343.8,
+          856.2
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.878,
+        "box_xyxy": [
+          50.7,
+          397.3,
+          244.4,
+          905.4
+        ]
+      },
+      {
+        "class": "bus",
+        "confidence": 0.843,
+        "box_xyxy": [
+          31.5,
+          230.7,
+          801.4,
+          775.8
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.436,
+        "box_xyxy": [
+          0.4,
+          549.8,
+          57.8,
+          868.3
+        ]
+      }
+    ]
+  },
+  {
+    "device": "cpu",
+    "original_size_hw": [
+      1080,
+      810
+    ],
+    "stages": [
+      {
+        "stage": 1,
+        "name": "receive upload",
+        "where": "CPU / gateway",
+        "format": "bytes",
+        "shape": "137419 bytes",
+        "note": "",
+        "ms": 0.02
+      },
+      {
+        "stage": 2,
+        "name": "decode image",
+        "where": "CPU / gateway",
+        "format": "numpy uint8 (H,W,C)",
+        "shape": [
+          1080,
+          810,
+          3
+        ],
+        "note": "",
+        "ms": 8.57
+      },
+      {
+        "stage": 3,
+        "name": "letterbox resize",
+        "where": "CPU / gateway",
+        "format": "numpy uint8 (H,W,C)",
+        "shape": [
+          640,
+          640,
+          3
+        ],
+        "note": "aspect ratio kept, grey padding added",
+        "ms": 1.23
+      },
+      {
+        "stage": 4,
+        "name": "to tensor",
+        "where": "CPU / gateway",
+        "format": "torch float32 (N,C,H,W)",
+        "shape": [
+          1,
+          3,
+          640,
+          640
+        ],
+        "note": "channels first, batch dimension added, scaled to 0-1",
+        "ms": 0.79
+      },
+      {
+        "stage": 5,
+        "name": "host to device",
+        "where": "CPU -> cpu",
+        "format": "torch float32 (N,C,H,W)",
+        "shape": [
+          1,
+          3,
+          640,
+          640
+        ],
+        "note": "no copy (already on CPU)",
+        "ms": 0.02
+      },
+      {
+        "stage": 6,
+        "name": "model forward",
+        "where": "cpu",
+        "format": "torch float32 (N,4+classes,anchors)",
+        "shape": [
+          1,
+          84,
+          8400
+        ],
+        "note": "4 box values + 80 class scores for each of the anchor positions",
+        "ms": 68.87
+      },
+      {
+        "stage": 7,
+        "name": "NMS",
+        "where": "cpu",
+        "format": "torch float32 (n,6)",
+        "shape": [
+          5,
+          6
+        ],
+        "note": "columns: x1, y1, x2, y2, confidence, class id",
+        "ms": 1.39
+      },
+      {
+        "stage": 8,
+        "name": "rescale boxes",
+        "where": "cpu",
+        "format": "torch float32 (n,6)",
+        "shape": [
+          5,
+          6
+        ],
+        "note": "boxes now in original image pixels",
+        "ms": 0.14
+      },
+      {
+        "stage": 9,
+        "name": "serialise response",
+        "where": "CPU / gateway",
+        "format": "JSON",
+        "shape": "5 detections",
+        "note": "",
+        "ms": 0.03
+      }
+    ],
+    "total_ms": 81.13,
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.89,
+        "box_xyxy": [
+          670.4,
+          380.6,
+          809.9,
+          879.7
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.883,
+        "box_xyxy": [
+          221.7,
+          407.4,
+          343.8,
+          856.2
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.878,
+        "box_xyxy": [
+          50.7,
+          397.3,
+          244.4,
+          905.4
+        ]
+      },
+      {
+        "class": "bus",
+        "confidence": 0.843,
+        "box_xyxy": [
+          31.5,
+          230.7,
+          801.4,
+          775.8
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.436,
+        "box_xyxy": [
+          0.4,
+          549.8,
+          57.8,
+          868.3
+        ]
+      }
+    ]
+  },
+  {
+    "device": "cpu",
+    "original_size_hw": [
+      1080,
+      810
+    ],
+    "stages": [
+      {
+        "stage": 1,
+        "name": "receive upload",
+        "where": "CPU / gateway",
+        "format": "bytes",
+        "shape": "137419 bytes",
+        "note": "",
+        "ms": 0.02
+      },
+      {
+        "stage": 2,
+        "name": "decode image",
+        "where": "CPU / gateway",
+        "format": "numpy uint8 (H,W,C)",
+        "shape": [
+          1080,
+          810,
+          3
+        ],
+        "note": "",
+        "ms": 8.05
+      },
+      {
+        "stage": 3,
+        "name": "letterbox resize",
+        "where": "CPU / gateway",
+        "format": "numpy uint8 (H,W,C)",
+        "shape": [
+          640,
+          640,
+          3
+        ],
+        "note": "aspect ratio kept, grey padding added",
+        "ms": 1.23
+      },
+      {
+        "stage": 4,
+        "name": "to tensor",
+        "where": "CPU / gateway",
+        "format": "torch float32 (N,C,H,W)",
+        "shape": [
+          1,
+          3,
+          640,
+          640
+        ],
+        "note": "channels first, batch dimension added, scaled to 0-1",
+        "ms": 0.8
+      },
+      {
+        "stage": 5,
+        "name": "host to device",
+        "where": "CPU -> cpu",
+        "format": "torch float32 (N,C,H,W)",
+        "shape": [
+          1,
+          3,
+          640,
+          640
+        ],
+        "note": "no copy (already on CPU)",
+        "ms": 0.02
+      },
+      {
+        "stage": 6,
+        "name": "model forward",
+        "where": "cpu",
+        "format": "torch float32 (N,4+classes,anchors)",
+        "shape": [
+          1,
+          84,
+          8400
+        ],
+        "note": "4 box values + 80 class scores for each of the anchor positions",
+        "ms": 59.87
+      },
+      {
+        "stage": 7,
+        "name": "NMS",
+        "where": "cpu",
+        "format": "torch float32 (n,6)",
+        "shape": [
+          5,
+          6
+        ],
+        "note": "columns: x1, y1, x2, y2, confidence, class id",
+        "ms": 1.28
+      },
+      {
+        "stage": 8,
+        "name": "rescale boxes",
+        "where": "cpu",
+        "format": "torch float32 (n,6)",
+        "shape": [
+          5,
+          6
+        ],
+        "note": "boxes now in original image pixels",
+        "ms": 0.15
+      },
+      {
+        "stage": 9,
+        "name": "serialise response",
+        "where": "CPU / gateway",
+        "format": "JSON",
+        "shape": "5 detections",
+        "note": "",
+        "ms": 0.03
+      }
+    ],
+    "total_ms": 71.51,
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.89,
+        "box_xyxy": [
+          670.4,
+          380.6,
+          809.9,
+          879.7
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.883,
+        "box_xyxy": [
+          221.7,
+          407.4,
+          343.8,
+          856.2
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.878,
+        "box_xyxy": [
+          50.7,
+          397.3,
+          244.4,
+          905.4
+        ]
+      },
+      {
+        "class": "bus",
+        "confidence": 0.843,
+        "box_xyxy": [
+          31.5,
+          230.7,
+          801.4,
+          775.8
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.436,
+        "box_xyxy": [
+          0.4,
+          549.8,
+          57.8,
+          868.3
+        ]
+      }
+    ]
+  },
+  {
+    "device": "cpu",
+    "original_size_hw": [
+      1080,
+      810
+    ],
+    "stages": [
+      {
+        "stage": 1,
+        "name": "receive upload",
+        "where": "CPU / gateway",
+        "format": "bytes",
+        "shape": "137419 bytes",
+        "note": "",
+        "ms": 0.02
+      },
+      {
+        "stage": 2,
+        "name": "decode image",
+        "where": "CPU / gateway",
+        "format": "numpy uint8 (H,W,C)",
+        "shape": [
+          1080,
+          810,
+          3
+        ],
+        "note": "",
+        "ms": 8.91
+      },
+      {
+        "stage": 3,
+        "name": "letterbox resize",
+        "where": "CPU / gateway",
+        "format": "numpy uint8 (H,W,C)",
+        "shape": [
+          640,
+          640,
+          3
+        ],
+        "note": "aspect ratio kept, grey padding added",
+        "ms": 1.35
+      },
+      {
+        "stage": 4,
+        "name": "to tensor",
+        "where": "CPU / gateway",
+        "format": "torch float32 (N,C,H,W)",
+        "shape": [
+          1,
+          3,
+          640,
+          640
+        ],
+        "note": "channels first, batch dimension added, scaled to 0-1",
+        "ms": 1.04
+      },
+      {
+        "stage": 5,
+        "name": "host to device",
+        "where": "CPU -> cpu",
+        "format": "torch float32 (N,C,H,W)",
+        "shape": [
+          1,
+          3,
+          640,
+          640
+        ],
+        "note": "no copy (already on CPU)",
+        "ms": 0.02
+      },
+      {
+        "stage": 6,
+        "name": "model forward",
+        "where": "cpu",
+        "format": "torch float32 (N,4+classes,anchors)",
+        "shape": [
+          1,
+          84,
+          8400
+        ],
+        "note": "4 box values + 80 class scores for each of the anchor positions",
+        "ms": 60.99
+      },
+      {
+        "stage": 7,
+        "name": "NMS",
+        "where": "cpu",
+        "format": "torch float32 (n,6)",
+        "shape": [
+          5,
+          6
+        ],
+        "note": "columns: x1, y1, x2, y2, confidence, class id",
+        "ms": 1.38
+      },
+      {
+        "stage": 8,
+        "name": "rescale boxes",
+        "where": "cpu",
+        "format": "torch float32 (n,6)",
+        "shape": [
+          5,
+          6
+        ],
+        "note": "boxes now in original image pixels",
+        "ms": 0.15
+      },
+      {
+        "stage": 9,
+        "name": "serialise response",
+        "where": "CPU / gateway",
+        "format": "JSON",
+        "shape": "5 detections",
+        "note": "",
+        "ms": 0.03
+      }
+    ],
+    "total_ms": 73.97,
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.89,
+        "box_xyxy": [
+          670.4,
+          380.6,
+          809.9,
+          879.7
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.883,
+        "box_xyxy": [
+          221.7,
+          407.4,
+          343.8,
+          856.2
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.878,
+        "box_xyxy": [
+          50.7,
+          397.3,
+          244.4,
+          905.4
+        ]
+      },
+      {
+        "class": "bus",
+        "confidence": 0.843,
+        "box_xyxy": [
+          31.5,
+          230.7,
+          801.4,
+          775.8
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.436,
+        "box_xyxy": [
+          0.4,
+          549.8,
+          57.8,
+          868.3
+        ]
+      }
+    ]
+  },
+  {
+    "device": "cpu",
+    "original_size_hw": [
+      1080,
+      810
+    ],
+    "stages": [
+      {
+        "stage": 1,
+        "name": "receive upload",
+        "where": "CPU / gateway",
+        "format": "bytes",
+        "shape": "137419 bytes",
+        "note": "",
+        "ms": 0.01
+      },
+      {
+        "stage": 2,
+        "name": "decode image",
+        "where": "CPU / gateway",
+        "format": "numpy uint8 (H,W,C)",
+        "shape": [
+          1080,
+          810,
+          3
+        ],
+        "note": "",
+        "ms": 8.11
+      },
+      {
+        "stage": 3,
+        "name": "letterbox resize",
+        "where": "CPU / gateway",
+        "format": "numpy uint8 (H,W,C)",
+        "shape": [
+          640,
+          640,
+          3
+        ],
+        "note": "aspect ratio kept, grey padding added",
+        "ms": 1.26
+      },
+      {
+        "stage": 4,
+        "name": "to tensor",
+        "where": "CPU / gateway",
+        "format": "torch float32 (N,C,H,W)",
+        "shape": [
+          1,
+          3,
+          640,
+          640
+        ],
+        "note": "channels first, batch dimension added, scaled to 0-1",
+        "ms": 0.83
+      },
+      {
+        "stage": 5,
+        "name": "host to device",
+        "where": "CPU -> cpu",
+        "format": "torch float32 (N,C,H,W)",
+        "shape": [
+          1,
+          3,
+          640,
+          640
+        ],
+        "note": "no copy (already on CPU)",
+        "ms": 0.02
+      },
+      {
+        "stage": 6,
+        "name": "model forward",
+        "where": "cpu",
+        "format": "torch float32 (N,4+classes,anchors)",
+        "shape": [
+          1,
+          84,
+          8400
+        ],
+        "note": "4 box values + 80 class scores for each of the anchor positions",
+        "ms": 70.45
+      },
+      {
+        "stage": 7,
+        "name": "NMS",
+        "where": "cpu",
+        "format": "torch float32 (n,6)",
+        "shape": [
+          5,
+          6
+        ],
+        "note": "columns: x1, y1, x2, y2, confidence, class id",
+        "ms": 1.94
+      },
+      {
+        "stage": 8,
+        "name": "rescale boxes",
+        "where": "cpu",
+        "format": "torch float32 (n,6)",
+        "shape": [
+          5,
+          6
+        ],
+        "note": "boxes now in original image pixels",
+        "ms": 0.23
+      },
+      {
+        "stage": 9,
+        "name": "serialise response",
+        "where": "CPU / gateway",
+        "format": "JSON",
+        "shape": "5 detections",
+        "note": "",
+        "ms": 0.03
+      }
+    ],
+    "total_ms": 82.96,
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.89,
+        "box_xyxy": [
+          670.4,
+          380.6,
+          809.9,
+          879.7
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.883,
+        "box_xyxy": [
+          221.7,
+          407.4,
+          343.8,
+          856.2
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.878,
+        "box_xyxy": [
+          50.7,
+          397.3,
+          244.4,
+          905.4
+        ]
+      },
+      {
+        "class": "bus",
+        "confidence": 0.843,
+        "box_xyxy": [
+          31.5,
+          230.7,
+          801.4,
+          775.8
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.436,
+        "box_xyxy": [
+          0.4,
+          549.8,
+          57.8,
+          868.3
+        ]
+      }
+    ]
+  },
+  {
+    "device": "cpu",
+    "original_size_hw": [
+      1080,
+      810
+    ],
+    "stages": [
+      {
+        "stage": 1,
+        "name": "receive upload",
+        "where": "CPU / gateway",
+        "format": "bytes",
+        "shape": "137419 bytes",
+        "note": "",
+        "ms": 0.02
+      },
+      {
+        "stage": 2,
+        "name": "decode image",
+        "where": "CPU / gateway",
+        "format": "numpy uint8 (H,W,C)",
+        "shape": [
+          1080,
+          810,
+          3
+        ],
+        "note": "",
+        "ms": 8.17
+      },
+      {
+        "stage": 3,
+        "name": "letterbox resize",
+        "where": "CPU / gateway",
+        "format": "numpy uint8 (H,W,C)",
+        "shape": [
+          640,
+          640,
+          3
+        ],
+        "note": "aspect ratio kept, grey padding added",
+        "ms": 1.22
+      },
+      {
+        "stage": 4,
+        "name": "to tensor",
+        "where": "CPU / gateway",
+        "format": "torch float32 (N,C,H,W)",
+        "shape": [
+          1,
+          3,
+          640,
+          640
+        ],
+        "note": "channels first, batch dimension added, scaled to 0-1",
+        "ms": 0.93
+      },
+      {
+        "stage": 5,
+        "name": "host to device",
+        "where": "CPU -> cpu",
+        "format": "torch float32 (N,C,H,W)",
+        "shape": [
+          1,
+          3,
+          640,
+          640
+        ],
+        "note": "no copy (already on CPU)",
+        "ms": 0.02
+      },
+      {
+        "stage": 6,
+        "name": "model forward",
+        "where": "cpu",
+        "format": "torch float32 (N,4+classes,anchors)",
+        "shape": [
+          1,
+          84,
+          8400
+        ],
+        "note": "4 box values + 80 class scores for each of the anchor positions",
+        "ms": 67.13
+      },
+      {
+        "stage": 7,
+        "name": "NMS",
+        "where": "cpu",
+        "format": "torch float32 (n,6)",
+        "shape": [
+          5,
+          6
+        ],
+        "note": "columns: x1, y1, x2, y2, confidence, class id",
+        "ms": 1.15
+      },
+      {
+        "stage": 8,
+        "name": "rescale boxes",
+        "where": "cpu",
+        "format": "torch float32 (n,6)",
+        "shape": [
+          5,
+          6
+        ],
+        "note": "boxes now in original image pixels",
+        "ms": 0.14
+      },
+      {
+        "stage": 9,
+        "name": "serialise response",
+        "where": "CPU / gateway",
+        "format": "JSON",
+        "shape": "5 detections",
+        "note": "",
+        "ms": 0.04
+      }
+    ],
+    "total_ms": 78.88,
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.89,
+        "box_xyxy": [
+          670.4,
+          380.6,
+          809.9,
+          879.7
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.883,
+        "box_xyxy": [
+          221.7,
+          407.4,
+          343.8,
+          856.2
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.878,
+        "box_xyxy": [
+          50.7,
+          397.3,
+          244.4,
+          905.4
+        ]
+      },
+      {
+        "class": "bus",
+        "confidence": 0.843,
+        "box_xyxy": [
+          31.5,
+          230.7,
+          801.4,
+          775.8
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.436,
+        "box_xyxy": [
+          0.4,
+          549.8,
+          57.8,
+          868.3
+        ]
+      }
+    ]
+  },
+  {
+    "device": "cpu",
+    "original_size_hw": [
+      1080,
+      810
+    ],
+    "stages": [
+      {
+        "stage": 1,
+        "name": "receive upload",
+        "where": "CPU / gateway",
+        "format": "bytes",
+        "shape": "137419 bytes",
+        "note": "",
+        "ms": 0.02
+      },
+      {
+        "stage": 2,
+        "name": "decode image",
+        "where": "CPU / gateway",
+        "format": "numpy uint8 (H,W,C)",
+        "shape": [
+          1080,
+          810,
+          3
+        ],
+        "note": "",
+        "ms": 7.8
+      },
+      {
+        "stage": 3,
+        "name": "letterbox resize",
+        "where": "CPU / gateway",
+        "format": "numpy uint8 (H,W,C)",
+        "shape": [
+          640,
+          640,
+          3
+        ],
+        "note": "aspect ratio kept, grey padding added",
+        "ms": 1.22
+      },
+      {
+        "stage": 4,
+        "name": "to tensor",
+        "where": "CPU / gateway",
+        "format": "torch float32 (N,C,H,W)",
+        "shape": [
+          1,
+          3,
+          640,
+          640
+        ],
+        "note": "channels first, batch dimension added, scaled to 0-1",
+        "ms": 0.67
+      },
+      {
+        "stage": 5,
+        "name": "host to device",
+        "where": "CPU -> cpu",
+        "format": "torch float32 (N,C,H,W)",
+        "shape": [
+          1,
+          3,
+          640,
+          640
+        ],
+        "note": "no copy (already on CPU)",
+        "ms": 0.02
+      },
+      {
+        "stage": 6,
+        "name": "model forward",
+        "where": "cpu",
+        "format": "torch float32 (N,4+classes,anchors)",
+        "shape": [
+          1,
+          84,
+          8400
+        ],
+        "note": "4 box values + 80 class scores for each of the anchor positions",
+        "ms": 47.49
+      },
+      {
+        "stage": 7,
+        "name": "NMS",
+        "where": "cpu",
+        "format": "torch float32 (n,6)",
+        "shape": [
+          5,
+          6
+        ],
+        "note": "columns: x1, y1, x2, y2, confidence, class id",
+        "ms": 1.69
+      },
+      {
+        "stage": 8,
+        "name": "rescale boxes",
+        "where": "cpu",
+        "format": "torch float32 (n,6)",
+        "shape": [
+          5,
+          6
+        ],
+        "note": "boxes now in original image pixels",
+        "ms": 0.22
+      },
+      {
+        "stage": 9,
+        "name": "serialise response",
+        "where": "CPU / gateway",
+        "format": "JSON",
+        "shape": "5 detections",
+        "note": "",
+        "ms": 0.03
+      }
+    ],
+    "total_ms": 59.21,
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.89,
+        "box_xyxy": [
+          670.4,
+          380.6,
+          809.9,
+          879.7
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.883,
+        "box_xyxy": [
+          221.7,
+          407.4,
+          343.8,
+          856.2
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.878,
+        "box_xyxy": [
+          50.7,
+          397.3,
+          244.4,
+          905.4
+        ]
+      },
+      {
+        "class": "bus",
+        "confidence": 0.843,
+        "box_xyxy": [
+          31.5,
+          230.7,
+          801.4,
+          775.8
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.436,
+        "box_xyxy": [
+          0.4,
+          549.8,
+          57.8,
+          868.3
+        ]
+      }
+    ]
+  },
+  {
+    "device": "cpu",
+    "original_size_hw": [
+      1080,
+      810
+    ],
+    "stages": [
+      {
+        "stage": 1,
+        "name": "receive upload",
+        "where": "CPU / gateway",
+        "format": "bytes",
+        "shape": "137419 bytes",
+        "note": "",
+        "ms": 0.01
+      },
+      {
+        "stage": 2,
+        "name": "decode image",
+        "where": "CPU / gateway",
+        "format": "numpy uint8 (H,W,C)",
+        "shape": [
+          1080,
+          810,
+          3
+        ],
+        "note": "",
+        "ms": 8.33
+      },
+      {
+        "stage": 3,
+        "name": "letterbox resize",
+        "where": "CPU / gateway",
+        "format": "numpy uint8 (H,W,C)",
+        "shape": [
+          640,
+          640,
+          3
+        ],
+        "note": "aspect ratio kept, grey padding added",
+        "ms": 1.24
+      },
+      {
+        "stage": 4,
+        "name": "to tensor",
+        "where": "CPU / gateway",
+        "format": "torch float32 (N,C,H,W)",
+        "shape": [
+          1,
+          3,
+          640,
+          640
+        ],
+        "note": "channels first, batch dimension added, scaled to 0-1",
+        "ms": 0.6
+      },
+      {
+        "stage": 5,
+        "name": "host to device",
+        "where": "CPU -> cpu",
+        "format": "torch float32 (N,C,H,W)",
+        "shape": [
+          1,
+          3,
+          640,
+          640
+        ],
+        "note": "no copy (already on CPU)",
+        "ms": 0.02
+      },
+      {
+        "stage": 6,
+        "name": "model forward",
+        "where": "cpu",
+        "format": "torch float32 (N,4+classes,anchors)",
+        "shape": [
+          1,
+          84,
+          8400
+        ],
+        "note": "4 box values + 80 class scores for each of the anchor positions",
+        "ms": 56.91
+      },
+      {
+        "stage": 7,
+        "name": "NMS",
+        "where": "cpu",
+        "format": "torch float32 (n,6)",
+        "shape": [
+          5,
+          6
+        ],
+        "note": "columns: x1, y1, x2, y2, confidence, class id",
+        "ms": 2.43
+      },
+      {
+        "stage": 8,
+        "name": "rescale boxes",
+        "where": "cpu",
+        "format": "torch float32 (n,6)",
+        "shape": [
+          5,
+          6
+        ],
+        "note": "boxes now in original image pixels",
+        "ms": 0.16
+      },
+      {
+        "stage": 9,
+        "name": "serialise response",
+        "where": "CPU / gateway",
+        "format": "JSON",
+        "shape": "5 detections",
+        "note": "",
+        "ms": 0.03
+      }
+    ],
+    "total_ms": 69.81,
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.89,
+        "box_xyxy": [
+          670.4,
+          380.6,
+          809.9,
+          879.7
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.883,
+        "box_xyxy": [
+          221.7,
+          407.4,
+          343.8,
+          856.2
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.878,
+        "box_xyxy": [
+          50.7,
+          397.3,
+          244.4,
+          905.4
+        ]
+      },
+      {
+        "class": "bus",
+        "confidence": 0.843,
+        "box_xyxy": [
+          31.5,
+          230.7,
+          801.4,
+          775.8
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.436,
+        "box_xyxy": [
+          0.4,
+          549.8,
+          57.8,
+          868.3
+        ]
+      }
+    ]
+  },
+  {
+    "device": "cpu",
+    "original_size_hw": [
+      1080,
+      810
+    ],
+    "stages": [
+      {
+        "stage": 1,
+        "name": "receive upload",
+        "where": "CPU / gateway",
+        "format": "bytes",
+        "shape": "137419 bytes",
+        "note": "",
+        "ms": 0.01
+      },
+      {
+        "stage": 2,
+        "name": "decode image",
+        "where": "CPU / gateway",
+        "format": "numpy uint8 (H,W,C)",
+        "shape": [
+          1080,
+          810,
+          3
+        ],
+        "note": "",
+        "ms": 9.11
+      },
+      {
+        "stage": 3,
+        "name": "letterbox resize",
+        "where": "CPU / gateway",
+        "format": "numpy uint8 (H,W,C)",
+        "shape": [
+          640,
+          640,
+          3
+        ],
+        "note": "aspect ratio kept, grey padding added",
+        "ms": 1.43
+      },
+      {
+        "stage": 4,
+        "name": "to tensor",
+        "where": "CPU / gateway",
+        "format": "torch float32 (N,C,H,W)",
+        "shape": [
+          1,
+          3,
+          640,
+          640
+        ],
+        "note": "channels first, batch dimension added, scaled to 0-1",
+        "ms": 0.97
+      },
+      {
+        "stage": 5,
+        "name": "host to device",
+        "where": "CPU -> cpu",
+        "format": "torch float32 (N,C,H,W)",
+        "shape": [
+          1,
+          3,
+          640,
+          640
+        ],
+        "note": "no copy (already on CPU)",
+        "ms": 0.02
+      },
+      {
+        "stage": 6,
+        "name": "model forward",
+        "where": "cpu",
+        "format": "torch float32 (N,4+classes,anchors)",
+        "shape": [
+          1,
+          84,
+          8400
+        ],
+        "note": "4 box values + 80 class scores for each of the anchor positions",
+        "ms": 68.24
+      },
+      {
+        "stage": 7,
+        "name": "NMS",
+        "where": "cpu",
+        "format": "torch float32 (n,6)",
+        "shape": [
+          5,
+          6
+        ],
+        "note": "columns: x1, y1, x2, y2, confidence, class id",
+        "ms": 1.53
+      },
+      {
+        "stage": 8,
+        "name": "rescale boxes",
+        "where": "cpu",
+        "format": "torch float32 (n,6)",
+        "shape": [
+          5,
+          6
+        ],
+        "note": "boxes now in original image pixels",
+        "ms": 0.15
+      },
+      {
+        "stage": 9,
+        "name": "serialise response",
+        "where": "CPU / gateway",
+        "format": "JSON",
+        "shape": "5 detections",
+        "note": "",
+        "ms": 0.03
+      }
+    ],
+    "total_ms": 81.58,
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.89,
+        "box_xyxy": [
+          670.4,
+          380.6,
+          809.9,
+          879.7
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.883,
+        "box_xyxy": [
+          221.7,
+          407.4,
+          343.8,
+          856.2
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.878,
+        "box_xyxy": [
+          50.7,
+          397.3,
+          244.4,
+          905.4
+        ]
+      },
+      {
+        "class": "bus",
+        "confidence": 0.843,
+        "box_xyxy": [
+          31.5,
+          230.7,
+          801.4,
+          775.8
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.436,
+        "box_xyxy": [
+          0.4,
+          549.8,
+          57.8,
+          868.3
+        ]
+      }
+    ]
+  }
+]

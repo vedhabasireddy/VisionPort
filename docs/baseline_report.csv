@@ -1,0 +1,2 @@
+Model,Dataset,Images,Inference Operations,Average Latency (ms),Median Latency (ms),P95 Latency (ms),Throughput (images/sec),Process RAM (MB),GPU,GPU Memory (MB)
+yolov8n.pt,IDD,200,600,19.62,17.85,26.61,48.38,1694.93,Tesla T4,33.07
